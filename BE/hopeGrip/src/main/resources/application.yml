@@ -1,0 +1,38 @@
+server:
+  port: 8080
+  address: 0.0.0.0
+
+spring:
+  config:
+    import: application-secret.yml
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/schoolProject?serverTimezone=Asia/Seoul
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc.time_zone: Asia/Seoul
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+  jackson:
+    time-zone: Asia/Seoul
+
+  mvc:
+    cors:
+      mappings:
+        "/**":
+          allowed-origins:
+            -http:/localhost:5173
+          allowed-methods: [GET, POST, PUT, PATCH, DELETE, OPTIONS]
+          allowed-headers: ["*"]
+          allowed-credentials: false
+          max-age: 3600
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

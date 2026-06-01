@@ -1,0 +1,21 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Frontend
+node_modules/
+dist/
+.vite/
+.env
+.env.*
+
+# Backend
+.gradle/
+build/
+out/
+application-secret.yml
+
+# Logs
+*.log

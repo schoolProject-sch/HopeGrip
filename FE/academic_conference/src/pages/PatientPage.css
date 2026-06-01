@@ -1,0 +1,437 @@
+/* ====== 기본 토큰 ====== */
+:root {
+  --canvas-w: 1920px;
+  --canvas-h: 1080px;
+
+  --bg: radial-gradient(circle at 0% 0%, #dbeafe 0%, #d1e7ff 35%, #e2e8f0 100%);
+  --panel: rgba(255, 255, 255, 0.55);
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --accent: #0a84ff;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  --radius: 20px;
+  --nav-h: 64px;
+}
+
+/* ====== 전체 레이아웃 ====== */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans KR",
+    system-ui, sans-serif;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.pp-canvas {
+  width: var(--canvas-w);
+  height: var(--canvas-h);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+/* ====== 네비게이션 바 ====== */
+.pp-nav {
+  height: var(--nav-h);
+  margin: 18px 26px 0;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  box-shadow: var(--shadow);
+}
+
+.pp-navTitle {
+  font-weight: 600;
+  font-size: 18px;
+  color: #0f172a;
+}
+
+.pp-navRight {
+  display: flex;
+  gap: 10px;
+}
+
+.pp-navBtn {
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #0f172a;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.pp-navBtn:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+.pp-navBtn.is-primary {
+  background: linear-gradient(180deg, #0a84ff 0%, #0060df 100%);
+  color: white;
+  box-shadow: 0 10px 25px rgba(10, 132, 255, 0.25);
+  font-weight: 600;
+}
+
+/* ====== 본문 ====== */
+.pp-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  padding: 24px 26px 28px;
+}
+
+/* ====== 왼쪽 ====== */
+.pp-left {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.pp-methodBox {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  height: 360px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+
+.pp-methodTitle {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.pp-methodList {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.pp-methodNote {
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ====== 왼쪽 아래: 오늘 요약 카드 ====== */
+.pp-summaryBox {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px 14px;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pp-summaryTitle {
+  font-weight: 600;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.pp-summaryEmpty {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.pp-summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pp-summaryItem {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
+  padding: 9px 10px 7px;
+}
+
+.pp-summaryLabel {
+  font-size: 11.5px;
+  color: rgba(15, 23, 42, 0.6);
+  margin-bottom: 3px;
+}
+
+.pp-summaryValue {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-summaryHint {
+  font-size: 11px;
+  color: rgba(15, 23, 42, 0.3);
+  margin-top: auto;
+}
+
+/* ====== 오른쪽 ====== */
+.pp-right {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.pp-card {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pp-cardHeader {
+  height: 42px;
+  background: rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.pp-cardBody {
+  padding: 14px;
+  flex: 1;
+  position: relative;
+}
+
+.pp-graphCard {
+  height: 360px; /* 310 → 360 으로 살짝 키워 */
+  overflow: visible; /* 툴팁 나가도 보이게 */
+  position: relative; /* z-index 먹게 */
+  z-index: 10;
+}
+.pp-tableCard {
+  height: 320px;
+}
+
+/* ====== 그래프 ====== */
+.pp-chartWrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pp-graphBody {
+  padding: 6px 6px 4px;
+  background: radial-gradient(
+      circle at 15% 10%,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0) 38%
+    ),
+    rgba(255, 255, 255, 0);
+  border-radius: 0 0 20px 20px;
+  overflow: visible;
+}
+.pp-chart {
+  width: 100%;
+  height: auto;
+}
+.pp-axis {
+  stroke: #9ca3af;
+  stroke-width: 1.1;
+}
+.pp-grid {
+  stroke: rgba(229, 231, 235, 0.65);
+  stroke-width: 1;
+}
+.pp-line {
+  stroke: #0a84ff;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.pp-dot {
+  fill: #0a84ff;
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+
+/* 🔥 여기서 글자 크기 줄여서 두번째 사진처럼 */
+.pp-xlabel {
+  font-size: 8px;
+  font-weight: 600;
+  fill: #1f1f1f;
+  letter-spacing: -0.01em;
+}
+
+.pp-ytick {
+  font-size: 7px;
+  font-weight: 500;
+  fill: rgba(15, 23, 42, 0.55);
+}
+
+/* ====== 툴팁 ====== */
+.pp-tooltip {
+  position: absolute;
+  min-width: 210px;
+  background: rgba(248, 249, 250, 0.92);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+  transform: translateX(-50%);
+  z-index: 50;
+  font-size: 12.5px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+.pp-tipDate {
+  font-weight: 600;
+  color: #0a84ff;
+  margin-bottom: 6px;
+}
+.pp-tipList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pp-tipRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pp-tipN {
+  min-width: 40px;
+  font-weight: 600;
+  color: #4b5563;
+}
+.pp-tipVal {
+  font-variant-numeric: tabular-nums;
+  color: #111827;
+}
+.pp-tipDivider {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  margin: 8px 0 6px;
+}
+.pp-tipDay {
+  font-weight: 500;
+}
+
+.pp-align-left {
+  transform: translateX(-10%);
+}
+.pp-align-right {
+  transform: translateX(-90%);
+}
+
+/* ====== 표 ====== */
+.pp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.pp-table th,
+.pp-table td {
+  padding: 6px 6px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+  color: #1f2937;
+  background: rgba(255, 255, 255, 0.15);
+  text-align: left;
+}
+.pp-table th {
+  font-weight: 600;
+  color: rgba(15, 23, 42, 0.75);
+}
+.pp-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ====== 빈 상태 ====== */
+.pp-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 28px 0;
+  font-size: 14px;
+}
+
+/* ====== 토스트 ====== */
+.pp-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.85);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+/* ====== 측정 중 화면 ====== */
+.pp-measure {
+  width: 100vw;
+  height: 100vh;
+  background: rgba(236, 244, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pp-measureBox {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius);
+  padding: 40px 60px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.pp-bigSpinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid rgba(10, 132, 255, 0.2);
+  border-top-color: #0a84ff;
+  border-radius: 999px;
+  animation: spin 1s linear infinite;
+}
+.pp-dlgText {
+  font-size: 18px;
+  font-weight: 700;
+}
+.pp-dlgSub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

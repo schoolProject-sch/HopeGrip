@@ -1,0 +1,571 @@
+:root {
+  /* 고정 캔버스 사이즈 */
+  --canvas-w: 1920px;
+  --canvas-h: 1080px;
+
+  /* 컬러 토큰 */
+  --bg: #eaf5ff;
+  --panel: #ffffff;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --accent: #0a84ff; /* 애플 파랑으로 바꿈 */
+  --line: #e5e7eb;
+  --shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+  --radius: 12px;
+
+  /* 헤더 높이(실제랑 맞추기) */
+  --nav-h: 54px;
+}
+
+/* 화면 정중앙에 1920×1080 캔버스 배치 */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: auto; /* ✅ 스크롤 허용 (원래대로) */
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans KR",
+    system-ui, ui-sans-serif, Segoe UI, Roboto, Arial, "Helvetica Neue",
+    Helvetica;
+  background: radial-gradient(
+    circle at 0% 0%,
+    #dbeafe 0%,
+    #d1e7ff 35%,
+    #e2e8f0 100%
+  );
+}
+
+/* === 고정 캔버스(1920×1080) === */
+.dd-canvas {
+  width: var(--canvas-w);
+  min-height: 100vh; /* 👈 화면 높이만큼은 무조건 파란 배경이 깔리게 */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: #cfe1f5;
+}
+
+/* ─────────────────────────────────── */
+/* 1. 헤더 (macOS 유리바 느낌)          */
+/* ─────────────────────────────────── */
+.dd-nav {
+  height: var(--nav-h);
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px;
+  border-radius: 0 0 18px 18px;
+}
+
+.dd-brand {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.dd-navRight {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.dd-ghost {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.05);
+}
+.dd-ghost:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.dd-primary {
+  background: linear-gradient(180deg, #0a84ff 0%, #0060df 100%);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 10px 25px rgba(10, 132, 255, 0.25);
+  font-weight: 600;
+}
+
+.dd-small {
+  padding: 5px 10px;
+}
+
+/* ─────────────────────────────────── */
+/* 2. 본문 레이아웃                     */
+/* ─────────────────────────────────── */
+.dd-main {
+  min-height: calc(100vh - var(--nav-h)); /* 👈 화면 크기 기준 */
+  height: auto; /* 👈 내용이 더 많으면 늘어나게 */
+  padding: 12px 20px;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  column-gap: 18px;
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────── */
+/* 3. 왼쪽 사이드 (환자 목록/정보)      */
+/* ─────────────────────────────────── */
+.dd-leftPanel {
+  flex: 1 1 auto;
+  overflow-y: auto; /* ✅ 내부 스크롤 */
+  max-height: calc(100vh - 120px); /* 화면 넘치면 내부에서 스크롤 */
+}
+
+.dd-left .dd-leftPanel {
+  height: calc(100vh - var(--nav-h) - 24px - 26px);
+  overflow-y: auto;
+}
+
+.dd-left .dd-h2 {
+  margin: 0 0 6px 6px;
+  font-size: 15px;
+}
+
+.dd-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ← 여기서부터 맥 스타일로 덮어쓰기 */
+.dd-left .dd-panel.dd-leftPanel {
+  height: calc(100vh - var(--nav-h) - 24px - 26px); /* 👈 1080 말고 100vh */
+  display: flex;
+  flex-direction: column;
+  background: rgba(248, 249, 250, 0.85);
+  backdrop-filter: saturate(180%) blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.dd-left .dd-panelHeader {
+  height: 42px;
+  background: linear-gradient(180deg, #edf4ff 0%, #f8f9fb 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  font-weight: 600;
+  font-size: 13px;
+  color: #1f1f1f;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dd-list {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 0;
+  background: rgba(248, 250, 252, 0.35);
+}
+
+.dd-listItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border-bottom: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--ink);
+}
+.dd-listItem:hover,
+.dd-listItem:focus-visible {
+  background: rgba(10, 132, 255, 0.12);
+}
+
+.dd-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #bfccff 0%, #94a3ff 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.dd-meta {
+  flex: 1;
+  min-width: 0;
+}
+.dd-name {
+  color: #1f2937 !important;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dd-sub {
+  color: #8e8e93;
+  font-size: 11.5px;
+}
+
+.dd-left .dd-detail {
+  padding: 14px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dd-left .dd-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.dd-left .dd-label {
+  font-size: 11px;
+  color: #8e8e93;
+  letter-spacing: -0.01em;
+}
+.dd-left .dd-value {
+  font-size: 13px;
+  color: #1f1f1f;
+  font-weight: 500;
+}
+.dd-left .dd-value.dd-mono {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  border-radius: 8px;
+  padding: 4px 8px 3px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+.dd-left .dd-row .dd-ghost {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  color: #0a84ff;
+  font-weight: 500;
+  font-size: 12px;
+}
+.dd-left .dd-row .dd-ghost:hover {
+  text-decoration: underline;
+  background: transparent;
+}
+
+/* ─────────────────────────────────── */
+/* 4. 오른쪽 영역 (그래프 + 표)         */
+/* ─────────────────────────────────── */
+.dd-right {
+  min-height: 0;
+  display: grid;
+  grid-auto-rows: min-content;
+  gap: 14px;
+  overflow: hidden;
+}
+
+/* 오른쪽 카드들을 유리 느낌으로 */
+.dd-right .dd-panel {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+}
+
+.dd-panelHeader {
+  background: rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.02);
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+.dd-panelHeader .dd-subtle {
+  font-weight: 400;
+  font-size: 11.5px;
+  color: rgba(15, 23, 42, 0.45);
+}
+
+.dd-panelBody {
+  padding: 10px;
+}
+
+.dd-fill {
+  min-height: 0;
+}
+
+.dd-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.dd-error {
+  color: #dc2626;
+}
+
+.dd-subtle {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dd-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─────────────────────────────────── */
+/* 5. 표                                */
+/* ─────────────────────────────────── */
+.dd-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.dd-table th,
+.dd-table td {
+  padding: 5px 6px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+  text-align: left;
+}
+.dd-table thead th {
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.55);
+  font-weight: 500;
+  background: rgba(248, 250, 252, 0.35);
+}
+.dd-table tbody tr:hover {
+  background: rgba(10, 132, 255, 0.025);
+}
+
+/* ─────────────────────────────────── */
+/* 6. 그래프                           */
+/* ─────────────────────────────────── */
+.chart {
+  width: 100%;
+  height: auto;
+}
+.axis {
+  stroke: #9ca3af;
+  stroke-width: 1;
+}
+.grid {
+  stroke: #e5e7eb;
+  stroke-width: 1;
+}
+.line {
+  stroke: #0a84ff;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.dot {
+  fill: #0a84ff;
+  stroke: #fff;
+  stroke-width: 1.2;
+}
+
+/* 그래프 카드 여백 */
+.dd-graph .dd-panelHeader {
+  height: 36px;
+  padding: 0 8px;
+}
+.dd-graph .dd-panelBody {
+  padding: 8px;
+  background: radial-gradient(
+    circle at 10% 0%,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0) 35%
+  );
+  border-radius: 0 0 18px 18px;
+}
+
+/* 축 숫자 맥 스타일 */
+.dd-graph .chart .tick {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "SF Pro Display", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 6px; /* 너가 8px로 했는데 조금만 키웠어, 다시 8로 써도 됨 */
+  fill: #6e6e73;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.dd-graph .chart text[text-anchor="middle"] {
+  fill: #1f1f1f;
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────── */
+/* 7. 툴팁                             */
+/* ─────────────────────────────────── */
+.pt-tooltip {
+  position: absolute;
+  min-width: 220px;
+  background: rgba(248, 249, 250, 0.95);
+  backdrop-filter: saturate(180%) blur(16px);
+  color: #1f1f1f;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 14px;
+  padding: 12px 14px 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "SF Pro Display", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+  transform: translateX(-50%);
+  z-index: 20;
+  white-space: nowrap;
+}
+.pt-tooltip::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  margin-left: -6px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: transparent transparent rgba(0, 0, 0, 0.04) transparent;
+}
+.pt-tipDate {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #0a84ff;
+  letter-spacing: -0.01em;
+}
+.pt-tipList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pt-tipRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: #1f2937;
+}
+.pt-tipN {
+  min-width: 40px;
+  font-weight: 600;
+  color: #4b5563;
+}
+.pt-tipVal {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  font-size: 12px;
+  color: #374151;
+}
+.pt-tipDivider {
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  margin: 8px 0 6px;
+}
+.pt-tipDay {
+  font-weight: 500;
+  color: #111827;
+  letter-spacing: -0.01em;
+}
+.pt-left {
+  transform: translate(-100%, 0);
+}
+.pt-right {
+  transform: translate(0%, 0);
+}
+.pt-center {
+  transform: translate(-50%, 0);
+}
+
+.dd-panel.dd-graph {
+  overflow: visible;
+  position: relative;
+  z-index: 10;
+}
+.dd-graphBody {
+  overflow: visible;
+  position: relative;
+}
+
+/* ✅ 환자(PatientPage) 툴팁이랑 똑같이 쓰려고 그대로 복사 */
+.pp-tooltip {
+  position: absolute;
+  min-width: 210px;
+  background: rgba(248, 249, 250, 0.92);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+  transform: translateX(-50%);
+  z-index: 50;
+  font-size: 12.5px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+.pp-tipDate {
+  font-weight: 600;
+  color: #0a84ff;
+  margin-bottom: 6px;
+}
+.pp-tipList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pp-tipRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pp-tipN {
+  min-width: 40px;
+  font-weight: 600;
+  color: #4b5563;
+}
+.pp-tipVal {
+  font-variant-numeric: tabular-nums;
+  color: #111827;
+}
+.pp-tipDivider {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  margin: 8px 0 6px;
+}
+.pp-tipDay {
+  font-weight: 500;
+}
+
+.pp-align-left {
+  transform: translateX(-10%);
+}
+.pp-align-right {
+  transform: translateX(-90%);
+}
+
+/* 위/아래 방향도 환자랑 같게 */
+.pp-tooltip.is-bottom::after,
+.pp-tooltip.is-top::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  margin-left: -6px;
+  border-width: 6px;
+  border-style: solid;
+}
+.pp-tooltip.is-bottom::after {
+  top: -12px;
+  border-color: transparent transparent rgba(248, 249, 250, 0.92) transparent;
+}
+.pp-tooltip.is-top::after {
+  bottom: -12px;
+  border-color: rgba(248, 249, 250, 0.92) transparent transparent transparent;
+}
